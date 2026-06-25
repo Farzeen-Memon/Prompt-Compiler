@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4f4640;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bf7d4a;
+}
+
+/* ── Smooth theme transitions ── */
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Shimmer skeleton animation ── */
+.skeleton {
+  background: linear-gradient(90deg, #35302c 25%, #4f4640 50%, #35302c 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-light {
+  background: linear-gradient(90deg, #e5e1de 25%, #f0ece8 50%, #e5e1de 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ── Select dark mode option fix ── */
+select option {
+  background-color: #1c1c1c;
+  color: #eaeaea;
+}
+
+/* ── Output section fade-in ── */
+.output-section {
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+/* ── Spinner ── */
+.spin {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
